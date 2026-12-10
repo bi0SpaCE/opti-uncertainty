@@ -1,0 +1,16 @@
+OptiUncertainty runtime requirements
+
+- MATLAB R2021a or later is the intended compatibility target.
+- Statistics and Machine Learning Toolbox: fitrgp, predict and probability functions.
+- Evaluated CSV data and a matching schema-v2 JSON configuration.
+
+Training creates the fitted MAT artifact used by evaluation, optimization and
+plotting. The default configuration uses the paperboard CSV in train/data.
+
+No Python environment, Aspen Plus, COMSOL, Brightway, ecoinvent, GPU,
+Parallel Computing Toolbox or Global Optimization Toolbox is required for
+this MATLAB workflow with an existing evaluated dataset.
+
+Record the installed MATLAB release, toolbox versions and platform using
+record_environment. Verification scope is documented in
+VERIFICATION.md.

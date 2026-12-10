@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "scope": "Independent Python/SciPy verification of covariance algebra. Does not execute MATLAB source or fitrgp.",
+  "checks": [
+    {
+      "check": "Single-observation analytic variance: ardmatern52",
+      "max_absolute_error": 3.885780586188048e-16
+    },
+    {
+      "check": "Single-observation analytic variance: ardmatern32",
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "check": "Single-observation analytic variance: ardsquaredexponential",
+      "max_absolute_error": 3.885780586188048e-16
+    },
+    {
+      "check": "Single-observation analytic variance: ardexponential",
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 1 inputs, ardmatern52",
+      "max_absolute_error": 1.2073675392798577e-15
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 1 inputs, ardmatern32",
+      "max_absolute_error": 5.204170427930421e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 1 inputs, ardsquaredexponential",
+      "max_absolute_error": 6.483528991463317e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 1 inputs, ardexponential",
+      "max_absolute_error": 9.159339953157541e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 3 inputs, ardmatern52",
+      "max_absolute_error": 7.771561172376096e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 3 inputs, ardmatern32",
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 3 inputs, ardsquaredexponential",
+      "max_absolute_error": 1.7208456881689926e-15
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 3 inputs, ardexponential",
+      "max_absolute_error": 5.551115123125783e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 6 inputs, ardmatern52",
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 6 inputs, ardmatern32",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 6 inputs, ardsquaredexponential",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "check": "Cholesky versus direct conditional covariance: 6 inputs, ardexponential",
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "check": "Singular covariance rejected without jitter",
+      "status": "passed"
+    }
+  ],
+  "matlab_runtime_executed": false
+}

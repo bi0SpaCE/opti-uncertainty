@@ -1,0 +1,422 @@
+{
+  "schema_version": 2,
+  "project": "Synthetic scalability example \u2014 not Aspen data",
+  "data": {
+    "file": "../data/synthetic/synthetic_evaluations.csv",
+    "group_column": "scenario",
+    "row_id_column": "row_id",
+    "text_columns": [],
+    "expected_rows": 240,
+    "expected_rows_per_group": 240
+  },
+  "inputs": [
+    {
+      "name": "d1",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "d2",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "d3",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "u1",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "u2",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    },
+    {
+      "name": "ambient",
+      "unit": "dimensionless",
+      "lower": 0,
+      "upper": 1
+    }
+  ],
+  "groups": {
+    "values": [
+      1
+    ],
+    "labels": [
+      "Synthetic"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "benefit",
+      "label": "Benefit",
+      "unit": "synthetic units",
+      "transform": "identity"
+    },
+    {
+      "name": "quality1",
+      "label": "Quality1",
+      "unit": "synthetic units",
+      "transform": "identity"
+    },
+    {
+      "name": "quality2",
+      "label": "Quality2",
+      "unit": "synthetic units",
+      "transform": "identity"
+    },
+    {
+      "name": "resource",
+      "label": "Resource",
+      "unit": "synthetic units",
+      "transform": "identity"
+    }
+  ],
+  "training": {
+    "kernel": "ardmatern52",
+    "basis": "linear",
+    "initial_kernel_parameters": [],
+    "sigma_initial": 0.05,
+    "sigma_floor": 0.0001,
+    "constant_sigma": false,
+    "standardize": false,
+    "fit_method": "exact",
+    "predict_method": "exact",
+    "optimizer": "quasinewton",
+    "seed": 18062026,
+    "rng_algorithm": "twister",
+    "constant_relative_tolerance": 1e-12,
+    "initial_length_scale": 0.3,
+    "initial_signal_std": 1
+  },
+  "prediction": {
+    "coverage": 0.95,
+    "uncertainty_type": "latent",
+    "batch_rows": 8192,
+    "domain_tolerance": 1e-12,
+    "negative_variance_tolerance": 1e-10,
+    "query": {
+      "group": 1,
+      "points": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    }
+  },
+  "optimization": {
+    "groups": [
+      1
+    ],
+    "decisions": [
+      {
+        "input": "d1",
+        "type": "continuous",
+        "lower": 0,
+        "upper": 1,
+        "points": 5,
+        "values": []
+      },
+      {
+        "input": "d2",
+        "type": "continuous",
+        "lower": 0,
+        "upper": 1,
+        "points": 5,
+        "values": []
+      },
+      {
+        "input": "d3",
+        "type": "continuous",
+        "lower": 0,
+        "upper": 1,
+        "points": 5,
+        "values": []
+      }
+    ],
+    "uncertain_inputs": [
+      {
+        "input": "u1",
+        "distribution": "uniform",
+        "lower": 0,
+        "upper": 1
+      },
+      {
+        "input": "u2",
+        "distribution": "uniform",
+        "lower": 0,
+        "upper": 1
+      }
+    ],
+    "fixed_inputs": [
+      {
+        "input": "ambient",
+        "value": 0.5
+      }
+    ],
+    "dependence": {
+      "type": "independent",
+      "joint_sample_file": ""
+    },
+    "objectives": [
+      {
+        "id": "benefit",
+        "response": "benefit",
+        "direction": "maximize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 15,
+        "aspiration": 12
+      },
+      {
+        "id": "resource",
+        "response": "resource",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0,
+        "aspiration": 1.2
+      },
+      {
+        "id": "quality",
+        "response": "quality1",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0,
+        "aspiration": 1.6
+      }
+    ],
+    "pareto_axes": [
+      {
+        "id": "benefit",
+        "members": [
+          "benefit"
+        ],
+        "reduction": "identity"
+      },
+      {
+        "id": "resource",
+        "members": [
+          "resource"
+        ],
+        "reduction": "identity"
+      },
+      {
+        "id": "quality",
+        "members": [
+          "quality"
+        ],
+        "reduction": "identity"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "quality_upper",
+        "response": "quality1",
+        "failure_event": "greater_than",
+        "threshold": 2,
+        "maximum_probability": 0.1
+      },
+      {
+        "id": "quality_lower",
+        "response": "quality2",
+        "failure_event": "less_than",
+        "threshold": -0.5,
+        "maximum_probability": 0.1
+      },
+      {
+        "id": "resource_upper",
+        "response": "resource",
+        "failure_event": "greater_than",
+        "threshold": 1.5,
+        "maximum_probability": 0.1
+      }
+    ],
+    "reliability_mode": "central",
+    "select_compromise": true,
+    "compromise_members": [
+      "benefit",
+      "resource",
+      "quality"
+    ],
+    "controller_tolerance": 0.001,
+    "search": {
+      "method": "lhs",
+      "candidate_budget": 300,
+      "seed": 61209
+    },
+    "integration": {
+      "method": "monte_carlo",
+      "samples": 2048,
+      "seed": 61210,
+      "confidence_level": 0.95,
+      "feasibility_rule": "upper_confidence",
+      "probability_tolerance": 0.03,
+      "objective_relative_tolerance": 0.04,
+      "objective_denominator_floor": 1e-12
+    },
+    "probability_integration": {
+      "initial_nodes": 129,
+      "maximum_nodes": 2049,
+      "minimum_refinements": 2,
+      "absolute_tolerance": 0.0005,
+      "boundary_factor": 2
+    },
+    "objective_integration": {
+      "initial_nodes": 33,
+      "maximum_nodes": 513,
+      "minimum_refinements": 2,
+      "relative_tolerance": 0.0001,
+      "denominator_floor": 1e-300
+    },
+    "designs_per_batch": 16
+  },
+  "files": {
+    "model": "../../../train/artifacts/synthetic/surrogate.mat",
+    "results": "../../../optimization/results/synthetic",
+    "evaluation_results": "../results/synthetic"
+  },
+  "plots": {
+    "enabled": true,
+    "visible": "on",
+    "save_png": true,
+    "resolution": 180,
+    "max_front_curves": 300
+  },
+  "verification": {
+    "relative_tolerance": 1e-10
+  },
+  "notes": {
+    "data": "Synthetic analytic demonstration only. Do not interpret these responses as a paperboard process."
+  },
+  "kriging_plots": {
+    "enabled": true,
+    "groups": [
+      1
+    ],
+    "vary_inputs": [
+      "u1",
+      "u2",
+      "d3"
+    ],
+    "responses": [
+      "benefit",
+      "quality1",
+      "quality2",
+      "resource"
+    ],
+    "anchor_points": [
+      [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "points_per_curve": 121,
+    "curve_statistic": "central",
+    "show_training_points": true,
+    "training_slice_relative_tolerance": 1e-10,
+    "visible": "on",
+    "output_directory": "../results/synthetic/kriging_plots",
+    "formats": [
+      "png",
+      "pdf",
+      "fig"
+    ],
+    "save_csv": true,
+    "resolution": 200,
+    "style": {
+      "line_color": [
+        0.06,
+        0.34,
+        0.25
+      ],
+      "band_color": [
+        0.48,
+        0.73,
+        0.6
+      ],
+      "band_alpha": 0.35,
+      "training_color": [
+        0.18,
+        0.22,
+        0.2
+      ],
+      "line_width": 2,
+      "marker_size": 6,
+      "font_size": 11,
+      "figure_size": [
+        920,
+        560
+      ]
+    }
+  },
+  "assessment": {
+    "group": 1,
+    "decisions": [
+      [
+        0.4,
+        0.4,
+        0.4
+      ]
+    ]
+  },
+  "display": {
+    "inputs": [
+      {
+        "input": "d1",
+        "label": "D1",
+        "unit": "dimensionless",
+        "scale": 1
+      },
+      {
+        "input": "d2",
+        "label": "D2",
+        "unit": "dimensionless",
+        "scale": 1
+      },
+      {
+        "input": "d3",
+        "label": "D3",
+        "unit": "dimensionless",
+        "scale": 1
+      },
+      {
+        "input": "u1",
+        "label": "U1",
+        "unit": "dimensionless",
+        "scale": 1
+      },
+      {
+        "input": "u2",
+        "label": "U2",
+        "unit": "dimensionless",
+        "scale": 1
+      },
+      {
+        "input": "ambient",
+        "label": "Ambient",
+        "unit": "dimensionless",
+        "scale": 1
+      }
+    ]
+  }
+}

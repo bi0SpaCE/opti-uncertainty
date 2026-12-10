@@ -1,0 +1,7 @@
+OptiUncertainty — bi0SpaCE Optimization Under Uncertainty, Task 3.4
+
+Source code is licensed under the Apache License 2.0; see LICENSE.txt.
+Process and environmental-assessment data retain their applicable terms.
+The source-code license does not grant additional rights to those datasets.
+MATLAB and its toolboxes are separately licensed products and are not
+redistributed in this repository.

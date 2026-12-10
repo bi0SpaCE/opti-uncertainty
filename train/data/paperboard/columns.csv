@@ -1,0 +1,36 @@
+column,role,description,unit
+row_id,source_metadata,Preserved source metadata; not used as a fitted predictor,
+design_id,source_metadata,Preserved source metadata; not used as a fitted predictor,
+cv_fold,source_metadata,Preserved source metadata; not used as a fitted predictor,
+month,source_metadata,Preserved source metadata; not used as a fitted predictor,
+fw_temp_C,source_metadata,Preserved source metadata; not used as a fitted predictor,
+alpha,input,alpha,dimensionless
+reuse_fraction,input,reuse fraction,fraction
+plastic_fraction,input,plastic fraction,fraction
+production_kg_h,response,Production,kg/h
+moisture_pct,response,Moisture,percent
+impurity_kg_h,response,Impurity,kg/h
+TAP,response,Terrestrial acidification,unspecified
+GWP,response,Global warming,kg CO2-eq/t; horizon unresolved
+FETP,response,Freshwater ecotoxicity,CTUe/t in source; method consistency unresolved
+METP,response,Marine ecotoxicity,unspecified
+TETP,response,Terrestrial ecotoxicity,unspecified
+FFP,response,Fossil resource scarcity,kg oil-eq/t
+FEP,response,Freshwater eutrophication,kg P-eq/t
+MEP,response,Marine eutrophication,kg N-eq/t
+HTPc,response,Human carcinogenic toxicity,"kg 1,4-DCB-eq/t"
+HTPnc,response,Human non-carcinogenic toxicity,"kg 1,4-DCB-eq/t"
+IRP,response,Ionizing radiation,kBq Co-60-eq/t
+LOP,response,Land use,m2a crop-eq/t
+SOP,response,Mineral resource scarcity,kg Cu-eq/t
+ODP,response,Stratospheric ozone depletion,kg CFC-11-eq/t
+PMFP,response,Fine particulate matter formation,kg PM2.5-eq/t
+HOFP,response,Human-health ozone formation,kg NOx-eq/t
+EOFP,response,Terrestrial-ecosystem ozone formation,kg NOx-eq/t
+WCP,response,Water consumption,m3/t; not mill freshwater intake
+review_flag,source_metadata,Preserved source metadata; not used as a fitted predictor,
+source_sheet,source_metadata,Preserved source metadata; not used as a fitted predictor,
+source_row,source_metadata,Preserved source metadata; not used as a fitted predictor,
+timestamp,source_metadata,Preserved source metadata; not used as a fitted predictor,
+model,source_metadata,Preserved source metadata; not used as a fitted predictor,
+electricity_mix,source_metadata,Preserved source metadata; not used as a fitted predictor,

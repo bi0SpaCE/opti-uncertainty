@@ -1,0 +1,662 @@
+{
+  "schema_version": 2,
+  "project": "bi0SpaCE / OptiUncertainty general framework",
+  "data": {
+    "file": "train/data/paperboard/aspen_evaluations.csv",
+    "group_column": "month",
+    "row_id_column": "row_id",
+    "text_columns": [
+      "source_sheet",
+      "timestamp",
+      "model",
+      "electricity_mix"
+    ],
+    "expected_rows": 900,
+    "expected_rows_per_group": 75
+  },
+  "inputs": [
+    {
+      "name": "alpha",
+      "unit": "dimensionless",
+      "lower": 0.8,
+      "upper": 1
+    },
+    {
+      "name": "reuse_fraction",
+      "unit": "fraction",
+      "lower": 0,
+      "upper": 0.6
+    },
+    {
+      "name": "plastic_fraction",
+      "unit": "fraction",
+      "lower": 0.0325,
+      "upper": 0.0975
+    }
+  ],
+  "groups": {
+    "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "labels": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "production_kg_h",
+      "label": "Production",
+      "unit": "kg/h",
+      "transform": "identity"
+    },
+    {
+      "name": "moisture_pct",
+      "label": "Moisture",
+      "unit": "percent",
+      "transform": "identity"
+    },
+    {
+      "name": "impurity_kg_h",
+      "label": "Impurity",
+      "unit": "kg/h",
+      "transform": "identity"
+    },
+    {
+      "name": "TAP",
+      "label": "Terrestrial acidification",
+      "unit": "unspecified",
+      "transform": "natural_log"
+    },
+    {
+      "name": "GWP",
+      "label": "Global warming",
+      "unit": "kg CO2-eq/t; horizon unresolved",
+      "transform": "natural_log"
+    },
+    {
+      "name": "FETP",
+      "label": "Freshwater ecotoxicity",
+      "unit": "CTUe/t in source; method consistency unresolved",
+      "transform": "natural_log"
+    },
+    {
+      "name": "METP",
+      "label": "Marine ecotoxicity",
+      "unit": "unspecified",
+      "transform": "natural_log"
+    },
+    {
+      "name": "TETP",
+      "label": "Terrestrial ecotoxicity",
+      "unit": "unspecified",
+      "transform": "natural_log"
+    },
+    {
+      "name": "FFP",
+      "label": "Fossil resource scarcity",
+      "unit": "kg oil-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "FEP",
+      "label": "Freshwater eutrophication",
+      "unit": "kg P-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "MEP",
+      "label": "Marine eutrophication",
+      "unit": "kg N-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "HTPc",
+      "label": "Human carcinogenic toxicity",
+      "unit": "kg 1,4-DCB-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "HTPnc",
+      "label": "Human non-carcinogenic toxicity",
+      "unit": "kg 1,4-DCB-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "IRP",
+      "label": "Ionizing radiation",
+      "unit": "kBq Co-60-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "LOP",
+      "label": "Land use",
+      "unit": "m2a crop-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "SOP",
+      "label": "Mineral resource scarcity",
+      "unit": "kg Cu-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "ODP",
+      "label": "Stratospheric ozone depletion",
+      "unit": "kg CFC-11-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "PMFP",
+      "label": "Fine particulate matter formation",
+      "unit": "kg PM2.5-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "HOFP",
+      "label": "Human-health ozone formation",
+      "unit": "kg NOx-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "EOFP",
+      "label": "Terrestrial-ecosystem ozone formation",
+      "unit": "kg NOx-eq/t",
+      "transform": "natural_log"
+    },
+    {
+      "name": "WCP",
+      "label": "Water consumption",
+      "unit": "m3/t; not mill freshwater intake",
+      "transform": "natural_log"
+    }
+  ],
+  "training": {
+    "kernel": "ardmatern52",
+    "basis": "linear",
+    "initial_kernel_parameters": [],
+    "sigma_initial": 0.05,
+    "sigma_floor": 0.0001,
+    "constant_sigma": false,
+    "standardize": false,
+    "fit_method": "exact",
+    "predict_method": "exact",
+    "optimizer": "quasinewton",
+    "seed": 18062026,
+    "rng_algorithm": "twister",
+    "constant_relative_tolerance": 1e-12,
+    "initial_length_scale": 0.3,
+    "initial_signal_std": 1
+  },
+  "prediction": {
+    "coverage": 0.95,
+    "uncertainty_type": "latent",
+    "batch_rows": 8192,
+    "domain_tolerance": 1e-12,
+    "negative_variance_tolerance": 1e-10,
+    "query": {
+      "group": 7,
+      "points": [
+        [
+          0.864,
+          0.6,
+          0.065
+        ]
+      ]
+    }
+  },
+  "optimization": {
+    "groups": [
+      7
+    ],
+    "decisions": [
+      {
+        "input": "alpha",
+        "lower": 0.8,
+        "upper": 1,
+        "points": 51,
+        "type": "continuous",
+        "values": []
+      },
+      {
+        "input": "reuse_fraction",
+        "lower": 0,
+        "upper": 0.6,
+        "points": 51,
+        "type": "continuous",
+        "values": []
+      }
+    ],
+    "uncertain_inputs": [
+      {
+        "input": "plastic_fraction",
+        "distribution": "uniform",
+        "lower": 0.0325,
+        "upper": 0.0975
+      }
+    ],
+    "fixed_inputs": [],
+    "dependence": {
+      "type": "independent",
+      "joint_sample_file": ""
+    },
+    "objectives": [
+      {
+        "id": "production",
+        "response": "production_kg_h",
+        "direction": "maximize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 24549.27192,
+        "aspiration": 24091.56763
+      },
+      {
+        "id": "TAP",
+        "response": "TAP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.4299070749,
+        "aspiration": 0.4369584412
+      },
+      {
+        "id": "GWP",
+        "response": "GWP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 272.022482,
+        "aspiration": 289.9827419
+      },
+      {
+        "id": "FETP",
+        "response": "FETP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 54.75898287,
+        "aspiration": 63.92565082
+      },
+      {
+        "id": "METP",
+        "response": "METP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 71.50003342,
+        "aspiration": 83.40781608
+      },
+      {
+        "id": "TETP",
+        "response": "TETP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 280.7046592,
+        "aspiration": 300.2691764
+      },
+      {
+        "id": "FFP",
+        "response": "FFP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 29.86306576,
+        "aspiration": 30.05909999
+      },
+      {
+        "id": "FEP",
+        "response": "FEP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.2058032085,
+        "aspiration": 0.2214009315
+      },
+      {
+        "id": "MEP",
+        "response": "MEP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.01497585166,
+        "aspiration": 0.0155362715
+      },
+      {
+        "id": "HTPc",
+        "response": "HTPc",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 9.68547656,
+        "aspiration": 10.70866716
+      },
+      {
+        "id": "HTPnc",
+        "response": "HTPnc",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 951.544725,
+        "aspiration": 1108.766279
+      },
+      {
+        "id": "IRP",
+        "response": "IRP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 126.6709023,
+        "aspiration": 139.1666087
+      },
+      {
+        "id": "LOP",
+        "response": "LOP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 3.504964821,
+        "aspiration": 3.656322802
+      },
+      {
+        "id": "SOP",
+        "response": "SOP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 1.506002624,
+        "aspiration": 1.523545106
+      },
+      {
+        "id": "ODP",
+        "response": "ODP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.0001853326833,
+        "aspiration": 0.0002043100878
+      },
+      {
+        "id": "PMFP",
+        "response": "PMFP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.1496366826,
+        "aspiration": 0.152260533
+      },
+      {
+        "id": "HOFP",
+        "response": "HOFP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.3269097936,
+        "aspiration": 0.3370513431
+      },
+      {
+        "id": "EOFP",
+        "response": "EOFP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 0.332519483,
+        "aspiration": 0.34268808
+      },
+      {
+        "id": "WCP",
+        "response": "WCP",
+        "direction": "minimize",
+        "statistic": "mean",
+        "prediction": "central",
+        "ideal": 1066.257372,
+        "aspiration": 1085.435472
+      }
+    ],
+    "pareto_axes": [
+      {
+        "id": "production",
+        "members": [
+          "production"
+        ],
+        "reduction": "identity"
+      },
+      {
+        "id": "environment",
+        "members": [
+          "TAP",
+          "GWP",
+          "FETP",
+          "METP",
+          "TETP",
+          "FFP",
+          "FEP",
+          "MEP",
+          "HTPc",
+          "HTPnc",
+          "IRP",
+          "LOP",
+          "SOP",
+          "ODP",
+          "PMFP",
+          "HOFP",
+          "EOFP",
+          "WCP"
+        ],
+        "reduction": "max_gap"
+      }
+    ],
+    "constraints": [
+      {
+        "response": "moisture_pct",
+        "failure_event": "greater_than",
+        "threshold": 7.2,
+        "maximum_probability": 0.05,
+        "id": "quality_moisture_pct"
+      },
+      {
+        "response": "impurity_kg_h",
+        "failure_event": "greater_than",
+        "threshold": 455,
+        "maximum_probability": 0.05,
+        "id": "quality_impurity_kg_h"
+      }
+    ],
+    "reliability_mode": "central",
+    "select_compromise": true,
+    "compromise_members": [
+      "production",
+      "TAP",
+      "GWP",
+      "FETP",
+      "METP",
+      "TETP",
+      "FFP",
+      "FEP",
+      "MEP",
+      "HTPc",
+      "HTPnc",
+      "IRP",
+      "LOP",
+      "SOP",
+      "ODP",
+      "PMFP",
+      "HOFP",
+      "EOFP",
+      "WCP"
+    ],
+    "controller_tolerance": 0.001,
+    "search": {
+      "method": "grid",
+      "candidate_budget": 10000,
+      "seed": 61209
+    },
+    "integration": {
+      "method": "adaptive_uniform_1d",
+      "samples": 8192,
+      "seed": 61210,
+      "confidence_level": 0.95,
+      "feasibility_rule": "estimate",
+      "probability_tolerance": 0.005,
+      "objective_relative_tolerance": 0.001,
+      "objective_denominator_floor": 1e-12
+    },
+    "probability_integration": {
+      "initial_nodes": 129,
+      "maximum_nodes": 2049,
+      "minimum_refinements": 2,
+      "absolute_tolerance": 0.0005,
+      "boundary_factor": 2
+    },
+    "objective_integration": {
+      "initial_nodes": 33,
+      "maximum_nodes": 513,
+      "minimum_refinements": 2,
+      "relative_tolerance": 0.0001,
+      "denominator_floor": 1e-300
+    },
+    "designs_per_batch": 16
+  },
+  "files": {
+    "model": "train/artifacts/paperboard/surrogate.mat",
+    "results": "optimization/results/paperboard",
+    "evaluation_results": "evaluation/results/paperboard"
+  },
+  "plots": {
+    "enabled": true,
+    "visible": "on",
+    "save_png": true,
+    "resolution": 180,
+    "max_front_curves": 300
+  },
+  "verification": {
+    "relative_tolerance": 1e-10
+  },
+  "notes": {
+    "data": "Evaluated paperboard training data. Dataset version and checksum are recorded in train/data/paperboard/data_manifest.json.",
+    "levels": "Ideal and aspiration levels define the preference scales for the objectives.",
+    "compatibility": "Reproducible comparisons use the same saved model, dataset and numerical configuration.",
+    "uncertainty": "GP pointwise uncertainty and physical input variability are separate. Scenarios are assessed separately.",
+    "example": "July examples use the reported decision for conditional prediction and fixed-design assessment. Optimization searches the configured candidates independently."
+  },
+  "kriging_plots": {
+    "enabled": true,
+    "groups": [
+      7
+    ],
+    "vary_inputs": [
+      "reuse_fraction",
+      "alpha"
+    ],
+    "responses": [
+      "production_kg_h",
+      "moisture_pct",
+      "impurity_kg_h",
+      "GWP"
+    ],
+    "anchor_points": [
+      [
+        0.864,
+        0.6,
+        0.065
+      ]
+    ],
+    "points_per_curve": 121,
+    "curve_statistic": "central",
+    "show_training_points": true,
+    "training_slice_relative_tolerance": 1e-10,
+    "visible": "on",
+    "output_directory": "evaluation/results/paperboard/kriging_plots",
+    "formats": [
+      "png",
+      "pdf",
+      "fig"
+    ],
+    "save_csv": true,
+    "resolution": 200,
+    "style": {
+      "line_color": [
+        0.06,
+        0.34,
+        0.25
+      ],
+      "band_color": [
+        0.48,
+        0.73,
+        0.6
+      ],
+      "band_alpha": 0.35,
+      "training_color": [
+        0.18,
+        0.22,
+        0.2
+      ],
+      "line_width": 2,
+      "marker_size": 6,
+      "font_size": 11,
+      "figure_size": [
+        920,
+        560
+      ]
+    }
+  },
+  "assessment": {
+    "group": 7,
+    "decisions": [
+      [
+        0.864,
+        0.6
+      ]
+    ]
+  },
+  "display": {
+    "inputs": [
+      {
+        "input": "alpha",
+        "label": "Coating-energy parameter, \u03b1",
+        "unit": "\u2013",
+        "scale": 1
+      },
+      {
+        "input": "reuse_fraction",
+        "label": "Water reuse",
+        "unit": "%",
+        "scale": 100
+      },
+      {
+        "input": "plastic_fraction",
+        "label": "Plastic fraction",
+        "unit": "%",
+        "scale": 100
+      }
+    ]
+  },
+  "report_plots": {
+    "vary_inputs": [
+      "reuse_fraction",
+      "alpha"
+    ],
+    "include_uncertain_slice": true
+  }
+}

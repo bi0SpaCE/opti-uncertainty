@@ -1,0 +1,31 @@
+OptiUncertainty software and compatibility record
+
+Component: bi0SpaCE Optimization Under Uncertainty, Task 3.4
+Configuration schema: 2
+Repository layout: train / evaluation / optimization
+Documentation revision: 2026-12-10
+Code revision: Three-stage layout, July defaults and GP latent-variance recovery
+
+Runtime compatibility target
+- MATLAB: R2021a or later.
+- Statistics and Machine Learning Toolbox: compatible with the MATLAB release.
+- The target release is a compatibility specification, not a runtime test result.
+
+Static analysis
+- MISS_HIT: 0.9.44, MATLAB R2021a language mode.
+- Syntax and lint reports: evaluation/tests/reports/.
+- Static-analysis tools are not runtime dependencies.
+
+Execution record
+The MATLAB release, installed products and platform are recorded from the
+installation used for each run:
+
+  paths = setup_optuncert;
+  record_environment(fullfile(paths.artifacts,'matlab_environment.json'));
+
+Optimization results also retain run configuration and MATLAB version details.
+
+Dataset software provenance
+Process-simulator and environmental-assessment versions belong to the dataset
+provenance record. The included CSV does not identify all upstream software
+versions. This record describes OptiUncertainty dependencies only.

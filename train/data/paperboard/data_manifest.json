@@ -1,0 +1,8 @@
+{
+  "file": "aspen_evaluations.csv",
+  "rows": 900,
+  "columns": 35,
+  "sha256": "4e135e556a926480a90ac1222c859c81a2aa73ed4d82a293338c6f5f0d068d16",
+  "provenance": "Paperboard process-simulation and environmental-assessment evaluations. This checksum identifies the included training dataset version.",
+  "license": "Process and assessment data retain their applicable terms independently of the source-code license."
+}
