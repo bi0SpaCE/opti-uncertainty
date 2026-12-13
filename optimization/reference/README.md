@@ -9,4 +9,4 @@ These CSVs are the exported July results used for the paperboard report. They ar
 
 The exported selected design is alpha = 0.864 and water reuse = 0.60. Its input-averaged production is approximately 23,663.129 kg/h, environmental/compromise score 2.428668, moisture-failure estimate 0.03230586 and impurity-failure estimate zero. Land use (LOP) controls the environmental and overall scores in this exported result.
 
-These are existing report outputs, not evidence that a fresh run of this repository has reproduced them. Exact numerical comparison requires the corresponding saved GP model and matching configuration; refitting can vary by MATLAB release. Keep newly generated results under `optimization/results` and retain their run metadata separately.
+These are existing report outputs, not evidence that a new run of this repository has reproduced them. Exact numerical comparison requires the corresponding saved GP model and matching configuration; refitting can vary by MATLAB release. Keep newly generated results under `optimization/results` and retain their run metadata separately.

@@ -2,7 +2,7 @@
 
 This stage loads a trained model and returns responses without refitting or searching for decisions. The default operation assesses the July design from the report while integrating over uncertain plastic fraction.
 
-| File/folder | Purpose |
+| File/directory | Purpose |
 | --- | --- |
 | `run_evaluation.m` | Entry point for fixed-design assessment, conditional prediction and plots |
 | `evaluate_surrogate.m` | Reusable conditional GP evaluator |

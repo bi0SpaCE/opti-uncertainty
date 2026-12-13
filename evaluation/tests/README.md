@@ -1,8 +1,8 @@
 # Testing and independent validation
 
-This folder separates software/numerical tests from validation of a physical surrogate.
+This directory separates software and numerical tests from validation of a physical surrogate.
 
-| File/folder | Purpose |
+| File/directory | Purpose |
 | --- | --- |
 | `run_tests.m` | Analytic checks and optional synthetic GP end-to-end test |
 | [../validate_surrogate.m](../validate_surrogate.m) | Prediction errors and interval coverage on a supplied held-out CSV |
@@ -14,11 +14,11 @@ This folder separates software/numerical tests from validation of a physical sur
 
 ```matlab
 paths = setup_optuncert;
-report = run_tests(true);   % includes fitting synthetic GPs in a temporary folder
+report = run_tests(true);   % includes fitting synthetic GPs in a temporary directory
 % report = run_tests(false); % numerical tests without GP fitting; toolbox still needed
 ```
 
-Tests cover configuration validation, grids/budget guards, multiple decisions and uncertain inputs, separate event directions, Pareto duplicates, MC intervals, joint input dependence and normalization. They use analytic or synthetic responses and do not establish physical validity of paperboard predictions. The GP smoke test uses an isolated temporary artifact folder.
+Tests cover configuration validation, grids/budget guards, multiple decisions and uncertain inputs, separate event directions, Pareto duplicates, MC intervals, joint input dependence and normalization. They use analytic or synthetic responses and do not establish physical validity of paperboard predictions. The GP smoke test uses an isolated temporary artifact directory.
 
 For independent predictive validation, obtain new original-model evaluations with the configured input/output/month columns. They must not reuse the same month/input combinations as the stored training table:
 

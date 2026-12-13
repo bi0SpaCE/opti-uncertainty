@@ -2,7 +2,7 @@
 
 This stage fits the surrogate models from an already evaluated dataset. It does not execute Aspen, environmental-assessment software or optimization.
 
-| File/folder | Purpose |
+| File/directory | Purpose |
 | --- | --- |
 | `run_training.m` | Repository-aware training entry point |
 | `train_surrogate.m` | General GP training implementation |
